@@ -77,6 +77,9 @@ public class TradingPlatform {
                     running = false;
                     System.out.println("Goodbye, " + currentUser.getUsername() + "!");
                     break;
+                    case "10":
+                    manageWatchlist();
+                    break;
                 default:
                     System.out.println("Invalid option. Please try again.");
             }
@@ -130,6 +133,7 @@ public class TradingPlatform {
         System.out.println("7. Simulate Market Tick (advance prices)");
         System.out.println("8. Save Data");
         System.out.println("9. Save & Exit");
+        System.out.println("10. View/Manage Watchlist");
         System.out.print("Choose an option: ");
     }
 
@@ -291,4 +295,49 @@ public class TradingPlatform {
             return -1;
         }
     }
+        private void manageWatchlist() {
+        System.out.println();
+        System.out.println("=========== WATCHLIST ===========");
+        List<String> watchlist = currentUser.getPortfolio().getWatchlist();
+
+        if (watchlist.isEmpty()) {
+            System.out.println("Your watchlist is empty.");
+        } else {
+            for (String symbol : watchlist) {
+                Stock stock = market.get(symbol);
+                if (stock != null) {
+                    System.out.println(stock);
+                } else {
+                    System.out.println(symbol + " (not in market)");
+                }
+            }
+        }
+
+        System.out.println("\n1. Add a stock to watchlist");
+        System.out.println("2. Remove a stock from watchlist");
+        System.out.println("3. Back to main menu");
+        System.out.print("Choose an option: ");
+
+        String choice = scanner.nextLine().trim();
+        if (choice.equals("1")) {
+            System.out.print("Enter symbol to add: ");
+            String symbol = scanner.nextLine().trim().toUpperCase();
+            boolean added = currentUser.getPortfolio().addToWatchlist(symbol);
+            if (added) {
+                System.out.println(symbol + " added to watchlist.");
+            } else {
+                System.out.println(symbol + " is already on your watchlist.");
+            }
+        } else if (choice.equals("2")) {
+            System.out.print("Enter symbol to remove: ");
+            String symbol = scanner.nextLine().trim().toUpperCase();
+            boolean removed = currentUser.getPortfolio().removeFromWatchlist(symbol);
+            if (removed) {
+                System.out.println(symbol + " removed from watchlist.");
+            } else {
+                System.out.println(symbol + " was not on your watchlist.");
+            }
+        }
+    }
+    
 }
