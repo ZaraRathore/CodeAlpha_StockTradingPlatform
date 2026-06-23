@@ -10,7 +10,8 @@ public class Portfolio {
     private Map<String, Double> avgCost;        
     private List<Transaction> transactions;
     private List<String> valueHistory;          
-
+    private List<String> watchlist;
+    
     public Portfolio(double startingCash) {
         this.cash = round(startingCash);
         this.initialValue = this.cash;
@@ -18,6 +19,7 @@ public class Portfolio {
         this.avgCost = new LinkedHashMap<>();
         this.transactions = new ArrayList<>();
         this.valueHistory = new ArrayList<>();
+        this.watchlist = new ArrayList<>();
     }
 
     public boolean buy(Stock stock, int quantity) {
@@ -101,6 +103,18 @@ public class Portfolio {
         double value = getTotalValue(market);
         valueHistory.add(label + "|" + value);
     }
+    public boolean addToWatchlist(String symbol) {
+    symbol = symbol.toUpperCase();
+    if (watchlist.contains(symbol)) {
+        return false;
+    }
+    watchlist.add(symbol);
+    return true;
+}
+
+public boolean removeFromWatchlist(String symbol) {
+    return watchlist.remove(symbol.toUpperCase());
+}
 
     private double round(double value) {
         return Math.round(value * 100.0) / 100.0;
@@ -112,6 +126,8 @@ public class Portfolio {
     public Map<String, Double> getAvgCost() { return avgCost; }
     public List<Transaction> getTransactions() { return transactions; }
     public List<String> getValueHistory() { return valueHistory; }
+    public List<String> getWatchlist() { return watchlist; }
+    
 
     public void setCash(double cash) { this.cash = round(cash); }
     public void setInitialValue(double initialValue) { this.initialValue = round(initialValue); }
