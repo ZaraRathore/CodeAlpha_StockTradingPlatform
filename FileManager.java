@@ -14,6 +14,7 @@ public class FileManager {
     private static final String SECTION_AVG_COST = "[AVG_COST]";
     private static final String SECTION_TRANSACTIONS = "[TRANSACTIONS]";
     private static final String SECTION_VALUE_HISTORY = "[VALUE_HISTORY]";
+    private static final String SECTION_WATCHLIST = "[WATCHLIST]";
 
     public static void savePortfolio(String filePath, Portfolio portfolio) {
         try (PrintWriter writer = new PrintWriter(new FileWriter(filePath))) {
@@ -41,6 +42,10 @@ public class FileManager {
             writer.println(SECTION_VALUE_HISTORY);
             for (String snapshot : portfolio.getValueHistory()) {
                 writer.println(snapshot);
+            }
+            writer.println(SECTION_WATCHLIST);
+            for (String symbol : portfolio.getWatchlist()) {
+                writer.println(symbol);
             }
 
             System.out.println("Portfolio saved to " + filePath);
@@ -91,6 +96,9 @@ public class FileManager {
                         break;
                     case SECTION_VALUE_HISTORY:
                         portfolio.getValueHistory().add(line);
+                        break;
+                        case SECTION_WATCHLIST:
+                        portfolio.getWatchlist().add(line);
                         break;
                     default:
                         break;
